@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@theme {
+  --font-inter: "Inter Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Warm off-white page background to match the browns */
+html {
+  background: #faf7f2;
+}
+
+/* Page side margins: tight on phones, roomy on desktops */
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  body {
+    margin: 0 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    margin: 0 100px;
+  }
+}
+
+/* Waving hand */
+.wave {
+  display: inline-block; /* transforms don't apply to inline elements */
+  transform-origin: 70% 70%; /* pivot near the wrist */
+  animation: wave 2.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  } /* pause before the next wave */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
+
+/* ---------- Terminal card ---------- */
+.terminal {
+  margin-top: 3rem;
+  margin-bottom: 6rem; /* breathing room below the card */
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #585c7a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  font-family:
+    "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Title bar with traffic-light dots */
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px; /* tall enough that the dot glow isn't clipped */
+  padding: 0 10px;
+  background: #e4e2e6;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor; /* each dot's colour comes from `color` below */
+  animation: dot-glow 2.4s ease-in-out infinite;
+}
+.dot-red {
+  color: #ff5f57;
+  animation-delay: 0s;
+}
+.dot-yellow {
+  color: #febc2e;
+  animation-delay: 0.8s;
+}
+.dot-green {
+  color: #28c840;
+  animation-delay: 1.6s;
+}
+
+/* Each dot glows during its own third of the cycle */
+@keyframes dot-glow {
+  0%,
+  33%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    filter: brightness(1);
+  }
+  16% {
+    box-shadow:
+      0 0 6px 2px currentColor,
+      0 0 14px 4px currentColor;
+    filter: brightness(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+
+.terminal-body {
+  padding: 2.25rem 2rem 2.5rem;
+  color: #eef0f6; /* brackets and commas */
+}
+
+.entry {
+  margin-bottom: 1.5rem;
+}
+
+/* "> Victor.something" lines */
+.cmd {
+  color: #ffffff;
+}
+.cmd::before {
+  content: "> ";
+}
+
+/* String values */
+.str {
+  color: #e9c46a;
+}
+
+/* Clickable values */
+.link {
+  color: #3ff3f3;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Blinking cursor on the last prompt */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #ffffff;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+/* Highlighted words — darker shade of the name colour so small text stays readable */
+.highlight {
+  color: #8f5f40;
+  font-weight: 600;
+  text-decoration: none;
+}
+.highlight:hover,
+.highlight:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Nav hover underline: sweeps in from the left */
+header nav a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px; /* gap between the text and the underline */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  color: #d4a382; /* lighter shade of the name colour (#b7825f) */
+}
+
+header nav a:focus-visible {
+  outline: none; /* the underline below acts as the focus indicator */
+}
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  border-radius: 2px;
+  background: #b7825f; /* same colour as your name */
+  transform: scaleX(0);
+  transform-origin: right; /* on mouse-out, it exits to the right */
+  transition: transform 0.3s ease;
+}
+
+header nav a:hover::after,
+header nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left; /* on hover, it grows from the left */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav a::after {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive terminal ---------- */
+.terminal-body {
+  overflow-wrap: anywhere; /* long values (like the email) wrap instead of overflowing */
+}
+
+@media (max-width: 1023px) {
+  .terminal {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .terminal {
+    font-size: 0.85rem;
+    margin-bottom: 4rem;
+  }
+  .terminal-body {
+    padding: 1.5rem 1.1rem 1.75rem;
+  }
+  .entry {
+    margin-bottom: 1.1rem;
+  }
+}
